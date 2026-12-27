@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>m4nav · 10 元手环骑行导航</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #0e1318; color: #e9eef4; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: #5ee0a0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 52px; }
+.hero { text-align: center; margin-bottom: 30px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; background: rgba(7,193,96,.12); border: 1px solid rgba(7,193,96,.3); color: #5ee0a0; margin-bottom: 16px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #07c160; }
+.hero h1 { font-size: clamp(25px, 3.5vw, 36px); line-height: 1.4; font-weight: 800; max-width: 860px; margin: 0 auto; }
+.hero h1 em { font-style: normal; color: #5ee0a0; }
+.hero .hook { font-size: 17px; color: #e9eef4; margin-top: 14px; font-weight: 600; }
+.hero .hook b { color: #5ee0a0; }
+.hero .sub { color: #9fb1c4; font-size: 13.5px; margin-top: 8px; max-width: 760px; margin-left: auto; margin-right: auto; }
+.kicker { font-size: 12px; letter-spacing: .12em; color: #5ee0a0; font-weight: 700; margin-bottom: 4px; }
+h2.sec-title { font-size: 20px; font-weight: 800; margin: 0 0 12px; }
+section.block { margin-top: 34px; }
+table { width: 100%; border-collapse: collapse; background: #151d26; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; overflow: hidden; font-size: 14px; }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+th { background: #1b2533; color: #93a5ba; font-size: 13px; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.q { width: 190px; font-weight: 700; color: #e9eef4; }
+td.a { color: #b9c8d8; }
+.intro { color: #b9c8d8; font-size: 14.5px; }
+.asks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ask { background: #151d26; border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 12px 15px; font-size: 14px; color: #dbe5f0; }
+.ask b { color: #5ee0a0; }
+.box { background: #151d26; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; padding: 18px 20px; }
+.box h3 { font-size: 16px; margin-bottom: 8px; }
+.box .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 5px; margin-bottom: 8px; }
+.tag-green { background: rgba(7,193,96,.16); color: #5ee0a0; }
+.tag-blue { background: rgba(91,141,239,.16); color: #7fb0ff; }
+.box ol { margin-left: 19px; font-size: 13.5px; color: #b9c8d8; }
+.box li { margin-bottom: 7px; }
+.box b { color: #e9eef4; }
+.mini-note { margin-top: 8px; font-size: 12.5px; color: #9fb1c4; line-height: 1.7; }
+.sub-h { font-size: 16px; font-weight: 700; color: #e9eef4; margin: 20px 0 8px; }
+code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px; font-size: 12.5px; color: #a78bfa; }
+pre.cmd { background: #0b1118; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: #c4b5fd; white-space: pre-wrap; word-break: break-all; margin: 6px 0; font-family: ui-monospace, Consolas, monospace; line-height: 1.6; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 9px; font-size: 14px; font-weight: 600; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #e9eef4; }
+.btn-primary { background: #07c160; color: #06160d; border: 0; }
+.btn:hover { transform: translateY(-1px); text-decoration: none; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.boundary { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); border-left: 3px solid #ffb648; border-radius: 12px; padding: 12px 16px; margin-top: 12px; font-size: 13px; color: #b9c8d8; }
+.boundary b { color: #e9eef4; }
+.boundary ul { margin: 6px 0 0 18px; }
+.boundary li { margin-bottom: 4px; }
+details.fold { background: #151d26; border: 1px solid rgba(255,255,255,.11); border-radius: 14px; padding: 14px 18px; margin-top: 12px; }
+details.fold summary { cursor: pointer; font-size: 14.5px; font-weight: 700; color: #7fb0ff; list-style: none; outline: none; }
+details.fold summary::-webkit-details-marker { display: none; }
+details.fold summary::before { content: "▸ "; }
+details.fold[open] summary::before { content: "▾ "; }
+details.fold[open] summary { margin-bottom: 10px; }
+details.fold table { margin-top: 4px; }
+.foot { text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); color: #7f92a7; font-size: 12px; line-height: 1.9; }
+@media(max-width:720px){
+  .wrap{padding:26px 16px 40px}
+  .asks{grid-template-columns:1fr}
+  td.q{width:auto}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:1px solid rgba(255,255,255,.08);padding:10px 0}
+  td{border:0;padding:4px 14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="pill"><span class="dot"></span> 安卓 8.0+ · 开源免费 · 适配公模 M4（P19）手环</div>
+    <h1>把 10 元手环变成<em>「骑行导航屏」</em></h1>
+    <div class="hook">看清 <b>多远转弯</b>、<b>往哪边转</b>、<b>还剩多少米</b>，骑车不用低头看手机</div>
+    <div class="sub">读取手机高德/百度导航通知，结合 GPS 距离倒计时，通过蓝牙直接写进手环消息弹窗。</div>
+  </section>
+
+  <section class="block">
+    <div class="kicker">是什么</div>
+    <p class="intro">m4nav 是一个装在安卓手机上的开源小工具（应用名「M4 导航」），专门给 10 元公模 M4 蓝牙手环（P19 / TJDP，80×160 屏）用。它监听<b>高德地图、百度地图</b>的通知文字，算出方向和距离，再用 GPS 每 50 米倒数一次，比如手环上依次弹出 <code>↑500</code> → <code>↑200→</code> → <code>→</code>。</p>
+  </section>
+
+  <section class="block">
+    <div class="kicker">有何用</div>
+    <h2 class="sec-title">解决的就是骑车看路这点事</h2>
+    <div class="asks">
+      <div class="ask">骑车看导航总掏手机，<b>能不能抬眼瞟手腕就行</b>？</div>
+      <div class="ask">十几块的手环只会看时间，<b>能不能干点实用的</b>？</div>
+      <div class="ask">快到路口怕错过，<b>能不能自动倒数剩余米数</b>？</div>
+      <div class="ask">不想买几百块码表，<b>现成手环能不能先顶上</b>？</div>
+    </div>
+    <div class="boundary">
+      <b>看清边界（这块屏的硬限制）：</b>
+      <ul>
+        <li><b>不是地图</b>：只有简短箭头和距离文字，没有路口大图；也不是所有贴牌 M4 都兼容，只保证广播名为 <code>M4</code>、走本协议的那批公模。</li>
+        <li><b>字数很少</b>：正文最多约 13 字节，单行显示，手环消息列表只留最近 3 条，新推送会顶掉旧的。</li>
+        <li><b>挑后台与占用</b>：国产 ROM 必须开电池白名单防杀后台；手环不能同时连着别的手环 App；仅支持安卓，无 iPhone 版。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="howto">
+    <div class="kicker">怎么用</div>
+    <h2 class="sec-title">三步上手：装 App → 开权限连手环 → 开始导航</h2>
+
+    <div class="box" style="border-color:rgba(7,193,96,.35);margin-bottom:12px">
+      <span class="tag tag-green">第一步 · 下载并安装 App（安卓手机）</span>
+      <h3>装到手机上，允许「未知来源安装」</h3>
+      <p class="intro" style="font-size:13.5px">已为你编译好安装包（约 3.7MB，安卓 8.0+，云端 debug 测试签名，个人自用足够）。若后续重打包覆盖安装失败，先卸载旧版再装即可；也可去 <a href="https://github.com/liucheshang/m4nav/releases">Releases 页面</a> 或下载 <a href="https://github.com/liucheshang/m4nav/archive/refs/heads/main.zip">源码 ZIP</a> 自行用 Android Studio 编译。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/liucheshang/m4nav/releases/download/v1.0.0/m4nav-v1.0.0.apk">直接下载 APK（v1.0.0）→</a>
+        <a class="btn" href="https://github.com/liucheshang/m4nav">GitHub 仓库源码</a>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom:12px">
+      <span class="tag tag-green">第二步 · 开权限、连上手环（第一次最关键）</span>
+      <ol>
+        <li><b>点「授予权限」</b>：打开 App 先给定位、附近设备（蓝牙）、通知权限。</li>
+        <li><b>点「通知使用权」</b>：App 里有专门按钮跳过去，在列表里打开「M4 导航」开关（不开读不到地图通知）。</li>
+        <li><b>电池设为「不受限制」</b>：在手机系统应用设置里把省电策略改成不受限制并允许自启动，防止息屏被系统杀掉。</li>
+        <li><b>连手环</b>：手环放手机旁边、先断开其他手环 App 的连接（不用去系统蓝牙里手动配对），回 App 点 <b>「开启服务」</b>，自动搜名为 <code>M4</code> 的手环；没连上点「重连手环」。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <span class="tag tag-blue">第三步 · 开始导航（三种玩法）</span>
+      <ol>
+        <li><b>全自动（日常推荐）</b>：在高德或百度地图里开始骑行/步行导航，切后台不用管，手环自动弹方向与距离，GPS 每约 50 米倒数一次。</li>
+        <li><b>手动测试（先验货）</b>：App 输入框里输 <code>300米后右转</code>，点「推送这条」，手环弹出 <code>↑300</code>（300 米内直行）就说明全通了，距离缩短到 200 米内会自动变成 <code>↑200→</code>。</li>
+        <li><b>外部喂数据（进阶）</b>：服务开启后本机开放 <code>http://127.0.0.1:8766/nav</code>，POST JSON 即可推送文字或坐标心跳。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="kicker">算什么 / 显示什么</div>
+    <h2 class="sec-title">手环上那些符号是什么意思</h2>
+    <table>
+      <thead><tr><th>项目</th><th>怎么显示 / 规则</th></tr></thead>
+      <tbody>
+        <tr><td class="q">方向符号</td><td class="a">左转 <code>←</code>、右转 <code>→</code>、直行 <code>↑</code>、掉头 <code>U-T</code>、环岛 <code>(((`、到达 <code>★</code></td></tr>
+        <tr><td class="q">距离阶段</td><td class="a">距离 &gt;200 米显示 <code>↑500</code>（先直行）；40~200 米显示 <code>↑200→</code>；≤40 米直接显示 <code>→</code>（现在转）。公里自动缩成如 <code>1.2K</code>。</td></tr>
+        <tr><td class="q">支持的地图</td><td class="a">高德地图（包名 autonavi）、百度地图（BaiduMap）。解析靠通知文字关键词，地图改版文案变化可能影响识别。</td></tr>
+        <tr><td class="q">符号与字数限制</td><td class="a">固件只认 <code>← → ↑ ↓ ★ ☆</code> 和中文/英文/数字，<code>↗</code> <code>↩</code> 这类显示空白；正文 ≤13 字节、必须单片发送，列表只留最近 3 条。</td></tr>
+      </tbody>
+    </table>
+
+    <details class="fold">
+      <summary>技术党看这里：蓝牙协议参数与帧格式</summary>
+      <table>
+        <thead><tr><th>项</th><th>值</th></tr></thead>
+        <tbody>
+          <tr><td class="q">服务 UUID</td><td class="a"><code>000018d0-0000-1000-8000-00805f9b34fb</code></td></tr>
+          <tr><td class="q">写特征</td><td class="a"><code>00002d01-…</code>（WriteWithoutResponse）</td></tr>
+          <tr><td class="q">组帧格式</td><td class="a"><code>AB + 总长 + 17 + icon + 01 + 01 + 正文 + CRC8</code>，icon 仅 <code>0x08</code>（聊天）/ <code>0x01</code>（来电）</td></tr>
+        </tbody>
+      </table>
+      <div class="mini-note">代码模块：NotifListener.kt（通知监听）→ NavRender.kt（解析渲染）→ GeoCountdown.kt（GPS 倒计时）→ BleEngine.kt（BLE 连接写入）。</div>
+    </details>
+  </section>
+
+  <div class="foot">
+    开源免费 · 手机端本机解析，不经过第三方服务器<br>
+    <a href="https://github.com/liucheshang/m4nav">GitHub 源码与完整说明</a>
+  </div>
+</div>
+</body>
+</html>
